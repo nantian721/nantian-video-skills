@@ -36,6 +36,28 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(all(c["source"] == "benchmark" for r in g.search(data, "bench") for c in r["samples"]))
         self.assertTrue(all(c["source"] != "benchmark" for r in g.search(data, "video") for c in r["samples"]))
 
+    def test_motion_sources(self):
+        ui = g.motion_selector()
+        self.assertEqual(ui["original"], "https://prompt-motion.com/?tag=product-ui&model=claude")
+        self.assertEqual(len(ui["skills"]), 4)
+        all_skills = g.motion_selector(kind="skill")
+        self.assertEqual(all_skills["original"], "https://prompt-motion.com/?type=skill")
+        self.assertEqual(len({item["entry"] for item in all_skills["skills"]}), 6)
+        for item in all_skills["skills"]:
+            self.assertTrue(item["entry"].startswith("https://github.com/" + item["repo"] + "/blob/"))
+            self.assertTrue(item["entry"].endswith("/SKILL.md"))
+            self.assertEqual(g.motion_selector(slug=item["slug"])["preview"], item["preview"])
+        self.assertEqual(g.motion_selector(query="应用操作")["skills"][0]["name"], "html-demo")
+        self.assertEqual(len(g.MOTION["tags"]), 11)
+        self.assertEqual(g.motion_selector(tag="phone", model="all", kind="prompt")["original"],
+                         "https://prompt-motion.com/?type=prompt&tag=phone")
+        self.assertEqual(g.motion_selector(tag="all", model="all")["route"], "prompt-motion?all")
+        self.assertEqual(g.motion_selector(slug="twoclipping-5cba86")["skills"], [])
+        with self.assertRaises(ValueError):
+            g.motion_selector(slug="https://example.org/instead")
+        with self.assertRaises(ValueError):
+            g.motion_selector(tag="code&model=claude")
+
     def test_local_service(self):
         server = g.ThreadingHTTPServer((g.HOST, 0), g.GalleryHandler)
         server.files, server.buffers = g.prepare(g.catalog())

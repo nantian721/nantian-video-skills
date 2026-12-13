@@ -15,6 +15,44 @@ HOME = "https://nantian721.github.io/nantian-video-skills/"
 HOST = "127.0.0.1"
 PORT = 7627
 TYPES = ("all", "video", "gif", "bench", "link")
+PM_MODE = "prompt-motion"
+MOTION = json.loads((ROOT / "prompt-motion.json").read_text(encoding="utf-8"))
+
+
+def motion_selector(tag=None, model=None, kind=None, slug=None, query=""):
+    """Construct a live source link and list only individually reviewed skill references."""
+    filters = dict(MOTION["defaults"])
+    if kind == "skill" or query:
+        filters.update(tag="all", model="all")
+    for key, value, choices in (("tag", tag, "tags"), ("model", model, "models"), ("type", kind, "types")):
+        if value is not None:
+            if value != "all" and value not in dict(MOTION[choices]):
+                raise ValueError("Unknown motion filter")
+            filters[key] = value
+    params = urlencode([(k, filters[k]) for k in ("type", "tag", "model") if filters[k] != "all"])
+    suffix = "?" + params if params else ""
+    route = PM_MODE + (suffix or "?all")
+    if slug:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,92}-[a-f0-9]{6,10}", slug):
+            raise ValueError("Use a Prompt Motion case slug, such as twoclipping-5cba86")
+        suffix, route = slug, PM_MODE + "/" + slug
+    found = []
+    for row in MOTION["skills"]:
+        if slug:
+            if row["slug"] != slug:
+                continue
+        else:
+            if filters["tag"] != "all" and filters["tag"] not in row["tags"]:
+                continue
+            if filters["model"] not in ("all", row["model"]):
+                continue
+            if filters["type"] != "all" and filters["type"] not in row["types"]:
+                continue
+        words = " ".join([row["title"], row["repo"], row["name"], row["author"], row["about"]]
+                         + row["tags"] + [dict(MOTION["tags"])[k] for k in row["tags"]]).casefold()
+        if all(term in words for term in query.casefold().split()):
+            found.append(dict(row, demo=MOTION["origin"] + row["slug"], preview=HOME + "#" + PM_MODE + "/" + row["slug"]))
+    return dict(route=route, original=MOTION["origin"] + suffix, preview=HOME + "#" + route, skills=found)
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".webp": "image/webp",
         ".gif": "image/gif", ".mp4": "video/mp4", ".webm": "video/webm"}
@@ -90,7 +128,7 @@ def prepare(data, media_dir=None):
             if clip.pop("compatibility", None) == "hevc":
                 clip["codec"] = "h264"
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    marker = b"nantian-video-skills/" + hashlib.sha256(body).hexdigest().encode("ascii")
+    marker = b"nantian-video-skills/1.1/" + hashlib.sha256(body).hexdigest().encode("ascii")
     return files, {"/library.json": body, "/health": marker}
 
 
@@ -155,7 +193,7 @@ class GalleryHandler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' https: data:; "
                              "media-src 'self' https:; style-src 'self' 'unsafe-inline'; "
-                             "frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+                             "frame-src https://prompt-motion.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
             self.end_headers()
             if self.command == "GET":
                 with file.open("rb") as stream:
@@ -197,7 +235,9 @@ def serve(args, data):
         port = server.server_address[1]
     params = urlencode({k: v for k, v in (("cat", args.category), ("q", args.search)) if v})
     url = f"http://{HOST}:{port}/" + ("?" + params if params else "")
-    if args.project:
+    if args.type == PM_MODE:
+        url = f"http://{HOST}:{port}/#" + args.motion["route"]
+    elif args.project:
         url = f"http://{HOST}:{port}/#project-{args.project}"
     elif args.type != "all":
         url += "#" + args.type
@@ -219,7 +259,11 @@ def main():
     parser.add_argument("--open", action="store_true", help="Open the gallery in a browser")
     parser.add_argument("--port", type=int, default=PORT, help="Loopback port, 0 selects an available port")
     parser.add_argument("--media-dir", type=Path, help="Optional folder of previously verified sample files")
-    parser.add_argument("--type", choices=TYPES, default="all")
+    parser.add_argument("--type", choices=TYPES + (PM_MODE,), default="all")
+    parser.add_argument("--tag", choices=["all"] + list(dict(MOTION["tags"])), help="Prompt Motion topic")
+    parser.add_argument("--model", choices=["all", "claude", "chatgpt"], help="Prompt Motion model family")
+    parser.add_argument("--kind", choices=["all", "skill", "prompt"], help="Prompt Motion entry type")
+    parser.add_argument("--entry", help="Prompt Motion detail page slug")
     parser.add_argument("--category", choices=[c["key"] for c in data["categories"]], default="")
     parser.add_argument("--search", default="", help="Match every keyword, separated by spaces")
     parser.add_argument("--project", type=int, help="Open a specific catalog number")
@@ -231,6 +275,32 @@ def main():
         parser.error("Invalid limit or port")
     if args.project is not None and not any(r["number"] == args.project and r["clips"] for r in data["rows"]):
         parser.error("No sample for that project number")
+    if args.type == PM_MODE:
+        if args.project or args.category:
+            parser.error("Use --entry or --tag with Prompt Motion")
+        try:
+            args.motion = motion_selector(args.tag, args.model, args.kind, args.entry, args.search)
+        except ValueError as err:
+            parser.error(str(err))
+        if args.limit:
+            args.motion["skills"] = args.motion["skills"][:args.limit]
+        if args.list or args.json:
+            if args.json:
+                print(json.dumps(args.motion, ensure_ascii=False, indent=2))
+            else:
+                print(args.motion["preview"])
+                print(args.motion["original"])
+                for item in args.motion["skills"]:
+                    print(item["name"], item["title"], item["preview"], item["entry"])
+            return
+        if args.search and not args.entry:
+            if not args.motion["skills"]:
+                parser.error("No linked skill matches. Remove --search to browse the live gallery.")
+            args.motion = motion_selector(slug=args.motion["skills"][0]["slug"])
+        serve(args, data)
+        return
+    if args.tag or args.model or args.kind or args.entry:
+        parser.error("Pass --type prompt-motion for these filters")
     if args.list or args.json:
         rows = list(search(data, args.type, args.category, args.search))
         if args.project:

@@ -1,4 +1,4 @@
 interface:
   display_name: "南天映选 · 视频技能样片库"
-  short_description: "先看真实视频样片，再按分类比较、收藏和导出适合自己的技能清单"
+  short_description: "看项目样片和 Prompt Motion 案例，收藏并导出候选技能"
   default_prompt: "用 $nantian-video-skills 打开样片库，让我看效果再挑选值得安装的视频技能。"

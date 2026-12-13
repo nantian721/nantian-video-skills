@@ -2,7 +2,7 @@
 
 **先看样片，再挑视频 Skill。** 找定格动画、产品广告或信息动效时，直接看不同项目做出来的效果，喜欢的加进待选清单。
 
-[打开在线样片库](https://nantian721.github.io/nantian-video-skills/) · [只看项目视频](https://nantian721.github.io/nantian-video-skills/#video) · [对比 16 份同题实测](https://nantian721.github.io/nantian-video-skills/#bench) · [下载本地版](https://github.com/nantian721/nantian-video-skills/archive/refs/heads/main.zip)
+[打开在线样片库](https://nantian721.github.io/nantian-video-skills/) · [只看项目视频](https://nantian721.github.io/nantian-video-skills/#video) · [对比 16 份同题实测](https://nantian721.github.io/nantian-video-skills/#bench) · [Prompt Motion 案例](https://nantian721.github.io/nantian-video-skills/#prompt-motion) · [下载本地版](https://github.com/nantian721/nantian-video-skills/archive/refs/heads/main.zip)
 
 [![南天映选桌面版，按分类浏览样片](images/gallery.png)](https://nantian721.github.io/nantian-video-skills/)
 
@@ -14,6 +14,17 @@
 - **比较**　打开「同题实测」，看 16 个项目怎样处理相同文案的 15 秒应用宣传片。
 - **挑选**　点书签加入待选清单，导出 Markdown，保留每个项目和样片的原始链接。浏览和收藏不会安装任何候选，也不会调用视频生成服务。
 - **快捷键**　按 `/` 搜索。预览时用 `←` `→` 切换项目、`S` 收藏、`Esc` 关闭。聚焦视频时优先使用播放器快捷键。
+
+## 在映选中浏览 Prompt Motion
+
+在顶部点 [Prompt Motion](https://nantian721.github.io/nantian-video-skills/#prompt-motion)，默认打开「产品界面 × Claude」。切换 11 个主题，按模型、提示词或 Skill 筛选。在原站视图里点开案例，可以看视频、展开提示词并使用原站的 Copy。
+
+- [界面状态变形](https://nantian721.github.io/nantian-video-skills/#prompt-motion/twoclipping-5cba86) 展示如何用一段提示词控制多个 UI 状态。
+- [关联技能](https://nantian721.github.io/nantian-video-skills/#prompt-motion/lexnlin-f9b3bd8) 包含 6 个逐一核对过技能文件的入口。你可以在同一页看案例，并打开对应的 SKILL.md。在样片库首页搜索 `html-demo` 或 `product-film` 也能找到它们。
+- **收藏筛选** 保存映选上方的条件。在嵌入页里切换作品不会改变外层收藏对象。要单独收藏某条作品，把案例卡片拖进顶部输入框或粘贴案例链接，打开后点收藏。自行添加的案例可起一个容易记住的名称，和原来的技能一起导出。
+- 原站提供实时页面。原站访问受限或嵌入不可用时，可点「原站」在新窗口查看。记录只保存在本机浏览器。
+
+[原站](https://prompt-motion.com/)的影片、提示词和模板均由原站提供，未打包进 Skill。使用前请参看其[使用说明](https://prompt-motion.com/acceptable-use)和[条款](https://prompt-motion.com/terms)。这些独立入口不计入下方的 662 个项目。
 
 ## 安装为 Skill
 
@@ -46,6 +57,9 @@ python3 scripts/gallery.py --open
 | 筛选产品宣传视频 | `python3 scripts/gallery.py --open --type video --category promo` |
 | 打开某个案例 | `python3 scripts/gallery.py --open --project 77` |
 | 取同题实测的来源链接 | `python3 scripts/gallery.py --json --type bench` |
+| 查看原站产品界面案例 | `python3 scripts/gallery.py --open --type prompt-motion --tag product-ui --model claude` |
+| 列出已核对的关联技能 | `python3 scripts/gallery.py --json --type prompt-motion --kind skill` |
+| 直接打开单个案例 | `python3 scripts/gallery.py --open --type prompt-motion --entry twoclipping-5cba86` |
 | 查看全部筛选条件 | `python3 scripts/gallery.py --help` |
 
 索引、检索和缩略图可离线使用。悬停或播放会向样片原站请求媒体，网络、源链接、浏览器解码能力都可能影响结果。遇到无法播放的样片，可在详情查看项目主页和来源。若已有按索引中 `asset` 命名的样片缓存，用 `--media-dir` 指向该目录，脚本仅使用与索引中 SHA-256 匹配的文件。

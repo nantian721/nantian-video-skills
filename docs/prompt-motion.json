@@ -1,0 +1,181 @@
+{
+  "origin": "https://prompt-motion.com/",
+  "defaults": {
+    "tag": "product-ui",
+    "model": "claude",
+    "type": "all"
+  },
+  "tags": [
+    [
+      "product-ui",
+      "产品界面"
+    ],
+    [
+      "phone",
+      "手机演示"
+    ],
+    [
+      "charts",
+      "数据图表"
+    ],
+    [
+      "diagrams",
+      "结构图解"
+    ],
+    [
+      "kinetic-type",
+      "动态排版"
+    ],
+    [
+      "shapes",
+      "几何图形"
+    ],
+    [
+      "particles",
+      "粒子特效"
+    ],
+    [
+      "characters",
+      "角色动画"
+    ],
+    [
+      "photos",
+      "摄影图片"
+    ],
+    [
+      "music",
+      "音乐节奏"
+    ],
+    [
+      "code",
+      "代码演示"
+    ]
+  ],
+  "models": [
+    [
+      "claude",
+      "Claude"
+    ],
+    [
+      "chatgpt",
+      "ChatGPT"
+    ]
+  ],
+  "types": [
+    [
+      "prompt",
+      "提示词"
+    ],
+    [
+      "skill",
+      "Skill"
+    ]
+  ],
+  "example": {
+    "slug": "twoclipping-5cba86",
+    "title": "界面状态变形",
+    "author": "twoclipping"
+  },
+  "skills": [
+    {
+      "slug": "lexnlin-f9b3bd8",
+      "title": "仪表盘界面设计",
+      "name": "design-taste-frontend",
+      "author": "LexnLin",
+      "repo": "Leonxlnx/taste-skill",
+      "entry": "https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md",
+      "about": "把产品的界面层级和视觉风格定下来，适合挑选仪表盘的设计参考。",
+      "tags": [
+        "product-ui",
+        "charts"
+      ],
+      "model": "claude",
+      "types": [
+        "skill"
+      ]
+    },
+    {
+      "slug": "mengto-a7f4679",
+      "title": "应用操作演示",
+      "name": "html-demo",
+      "author": "MengTo",
+      "repo": "MengTo/Skills",
+      "entry": "https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/html-demo/SKILL.md",
+      "about": "用 HTML 还原应用界面，按步骤演示交互流程。",
+      "tags": [
+        "product-ui"
+      ],
+      "model": "claude",
+      "types": [
+        "skill"
+      ]
+    },
+    {
+      "slug": "lexnlin-6161a6",
+      "title": "产品发布动效",
+      "name": "cinetic",
+      "author": "LexnLin",
+      "repo": "Leonxlnx/cinetic",
+      "entry": "https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic/SKILL.md",
+      "about": "将功能更新编排成发布短片，观察镜头衔接和节奏。",
+      "tags": [
+        "product-ui",
+        "code"
+      ],
+      "model": "claude",
+      "types": [
+        "skill"
+      ]
+    },
+    {
+      "slug": "anthonyriera-9b1b2a",
+      "title": "产品功能宣传片",
+      "name": "product-film",
+      "author": "anthonyriera",
+      "repo": "Rieranthony/product-film-skill",
+      "entry": "https://github.com/Rieranthony/product-film-skill/blob/main/plugins/product-film/skills/product-film/SKILL.md",
+      "about": "用产品已有的组件、字体和配色制作 Remotion 演示片。",
+      "tags": [
+        "product-ui",
+        "characters"
+      ],
+      "model": "claude",
+      "types": [
+        "skill"
+      ]
+    },
+    {
+      "slug": "jake11moran-a269c4",
+      "title": "智能体工作过程",
+      "name": "session-story",
+      "author": "jake11moran",
+      "repo": "heygen-com/hyperframes-community-skills",
+      "entry": "https://github.com/heygen-com/hyperframes-community-skills/blob/master/skills/session-story/SKILL.md",
+      "about": "把智能体的一段工作记录编成便于观看的动画故事。",
+      "tags": [
+        "characters"
+      ],
+      "model": "claude",
+      "types": [
+        "skill"
+      ]
+    },
+    {
+      "slug": "buildfastwithai-53234e",
+      "title": "历史主题叙事",
+      "name": "generative-film",
+      "author": "BuildFastWithAI",
+      "repo": "buildfastwithai/buildfast-skills",
+      "entry": "https://github.com/buildfastwithai/buildfast-skills/blob/main/generative-film-skill/SKILL.md",
+      "about": "用历史主题案例观察叙事结构与信息图解的搭配。",
+      "tags": [
+        "diagrams"
+      ],
+      "model": "claude",
+      "types": [
+        "prompt",
+        "skill"
+      ]
+    }
+  ]
+}

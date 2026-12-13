@@ -1,5 +1,6 @@
 import {Boxes, Megaphone, GraduationCap, Scissors, Smartphone, UserRound, Clapperboard, Sparkles, BookOpen, Music2} from 'lucide-react'
 export const icons=[Boxes,Megaphone,GraduationCap,Scissors,Smartphone,UserRound,Clapperboard,Sparkles,BookOpen,Music2]
+import {getMotion} from './motion'
 export const featured=[77,428,326,108,145,16,4,658,584,244,97,78,250,8,278,40,36,114,241,95,110,74,158,468,583,67,356,190,215,20,49,30,642,307,435,23,6,394,296,329,28,267,59,122,109,33,331,104,662,461,90,447,105,548,19,47,102,178,591]
 export const filterLabels={all:'全部',video:'项目视频',gif:'动图',bench:'同题实测',link:'站外观看'}
 export const sourceTitle={readme:'项目说明',tree:'项目目录',author:'作者网站',benchmark:'同题实测',outside:'站外样片'}
@@ -18,7 +19,10 @@ export function matches(r,mode) {
 }
 export function init(data) {
   for (const r of data.rows) for (const m of r.clips) {
-    if(m.type!=='link')m.src=m.cached||m.original
+    if(m.type!=='link'){
+      if(m.src?.startsWith('sample/')){m.cached=m.src;data.desktop=true}
+      m.src=m.cached||m.original
+    }
   }
   data.categories.find(c=>c.key==='general').name='框架与工具'
   const cats=Object.fromEntries(data.categories.map(c=>[c.key,c.name]))
@@ -33,10 +37,16 @@ export function init(data) {
 }
 export const allClips=rows=>rows.flatMap(r=>r.clips)
 export function exportFile(picks,rows){
-  const lines=['# 南天映选 · 待选技能','', '共 '+picks.length+' 个项目，按收藏先后排列。','']
+  const lines=['# 南天映选 · 待选技能','', '共 '+picks.length+' 条记录，按收藏先后排列。','']
   for(const [i,k] of picks.entries()){
     const r=rows.find(row=>row.key===k)
-    if(!r)continue
+    if(!r){
+      const ref=getMotion(k)
+      if(!ref)continue
+      lines.push('## '+(i+1)+'. ['+ref.title.replace(/[^\p{L}\p{N} ·（）_-]/gu,' ')+']('+ref.url+')','',ref.info,'')
+      if(ref.skill)lines.push(ref.skill.about,'','- [技能文件]('+ref.skill.entry+')','- [GitHub 项目](https://github.com/'+ref.skill.repo+')','')
+      continue
+    }
     lines.push('## '+(i+1)+'. ['+r.id+']('+r.url+')','',r.category+' · '+r.language+' · '+(r.license||'协议未标注')+(r.security!=='safe'?' · 原目录标记为需审查':''),'',r.desc,'')
     for(const m of r.clips)lines.push('- ['+m.title.replace(/[\[\]\r\n]/g,' ')+']('+new URL(m.original).href.replaceAll('(','%28').replaceAll(')','%29')+')')
     lines.push('')

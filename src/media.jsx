@@ -130,6 +130,7 @@ export function Summary({data,close}) {
       <p>去掉共用文件后有 {count('video')} 条视频、{count('gif')} 张动图。部分样片是功能操作或效果片段。封面为低分辨率预览，悬停和播放会请求原站。源链接、地区和格式可能影响播放。另有 {other.length} 个项目需要去原站观看。</p>
       <p>样片来自项目公开材料和 <a {...ext} href="https://agentskillshub.top/best/claude-video-skills/">Agent Skills Hub</a> 的 16 条同题实测。本页只选取代表案例，项目展示效果与本机安装后表现可能有差异。书签只保存在当前浏览器，收藏不会触发安装。</p>
       <p>由 <a href="https://github.com/nantian721" {...ext}>南天</a> 整理。<a href="https://github.com/nantian721/nantian-video-skills" {...ext}>安装 Skill</a> · <a href="https://github.com/nantian721/nantian-video-skills/issues" {...ext}>反馈失效链接或联系移除</a></p>
+      <p>顶部的 <a href="https://prompt-motion.com/?tag=product-ui&model=claude" {...ext}>Prompt Motion</a> 提供原站实时浏览和独立核对的技能入口。原站内容会变化，不计入以上项目总数。选择该入口后浏览器才会连接第三方网站。</p>
       <h3>未收录样片的项目 <span>{missing.length}</span></h3>
       <p>只发现静态图片、示例输入、链接失效或暂时无法核实的项目均列在这里。</p>
       <input placeholder="查找未收录的项目" aria-label="查找未收录的项目" value={q} onChange={e=>change(e.target.value)}/>

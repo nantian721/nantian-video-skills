@@ -2,6 +2,10 @@
 
 下列许可对应各自的目录和依赖。来源文件中的版权说明按原文保留。
 
+## Prompt Motion
+
+[Prompt Motion](https://prompt-motion.com/) 在独立的第三方页面中提供作品与提示词。选择该入口后浏览器会连接原站，相关使用受其[条款](https://prompt-motion.com/terms)及[使用说明](https://prompt-motion.com/acceptable-use)约束。作品权利由各自创作者或其他权利人保留。[导航配置](docs/prompt-motion.json)提供主题入口、选定案例链接和核对过的 GitHub 技能路径。本项目与原站各自独立。
+
 ## 样片与预览
 
 样片来源见 [docs/library.json](docs/library.json)。每条记录中，url 指向所属项目，clips 中的 original 指向原始内容，link 指向可用的演示或实测页面，poster 对应低分辨率封面。每个项目的图片、视频、动图、标识与文字归相应权利人所有。这里的缩略图仅用于索引和识别项目。嵌入播放由各来源网站提供。
