@@ -1,0 +1,144 @@
+import React, {useState, useRef, useEffect} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Search,Bookmark,ArrowDownToLine,Info,LayoutGrid,X,Menu,ArrowUpRight,ChevronDown,Check,ArrowUp,Eye,ArrowDownWideNarrow} from 'lucide-react'
+import {icons, filterLabels, toolsKey, playedKey, readPrefs, inlineClip, init, forMode, matches, exportFile} from './data'
+import {Card, Viewer, Summary, RemoteList} from './media'
+import './style.css'
+import './view.css'
+const root=createRoot(document.getElementById('root'))
+const readHash=()=>window.location.hash.slice(1)
+const landing=new URLSearchParams(location.search)
+function App({data}) {
+  const {rows,categories}=data
+  const [cat,setCat]=useState(categories.find(c=>c.key===(landing.get('cat')||readHash()))?.key||'')
+  const [mode,setMode]=useState(()=>Object.hasOwn(filterLabels,readHash())?readHash():rows.some(r=>'project-'+r.number===readHash()&&r.clips[0]?.type==='link')?'link':'all')
+  const [text,setText]=useState(()=>landing.get('q')||'')
+  const [sort,setSort]=useState('mix')
+  const [list,setList]=useState(false)
+  const [unseen,setUnseen]=useState(false)
+  const [side,setSide]=useState(false)
+  const [stats,setStats]=useState(false)
+  const [selected,setSelected]=useState(()=>rows.find(r=>'project-'+r.number===readHash()&&r.clips.length)?.key||'')
+  const [picks,setPicks]=useState(()=>readPrefs(toolsKey,[]).filter(id=>rows.some(r=>r.key===id)))
+  const [played,setPlayed]=useState(()=>readPrefs(playedKey,[]))
+  const [limit,setLimit]=useState(24)
+  const [message,setMessage]=useState('')
+  const [top,setTop]=useState(false)
+  const input=useRef(),clock=useRef(),next=useRef(),openFrom=useRef([])
+  const notify=s=>{clearTimeout(clock.current);setMessage(s);clock.current=setTimeout(()=>setMessage(''),2000)}
+  const persist=(key,x)=>{try{localStorage.setItem(key,JSON.stringify(x))}catch{notify('本次选择未能保存，请导出备份')}}
+  const toggle=r=>{
+    const old=picks.includes(r.key)
+    const arr=old?picks.filter(k=>k!==r.key):[...picks,r.key]
+    setPicks(arr);notify(old?'已从待选清单移除':'已加入待选清单')
+    persist(toolsKey,arr)
+  }
+  function mark(k){
+    setPlayed(prev=>{
+      if(prev.includes(k))return prev
+      const a=[...prev,k];persist(playedKey,a);return a
+    })
+  }
+  const scope=rows.filter(r=>(list?picks.includes(r.key):matches(r,mode))&&(!unseen||!played.includes(r.key)))
+  const keywords=text.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const matching=scope.filter(r=>keywords.every(k=>r.keyword.includes(k)))
+  const results=matching.filter(r=>!cat||r.kind===cat)
+  if(sort==='mix')results.sort(list?(a,b)=>picks.indexOf(b.key)-picks.indexOf(a.key):(a,b)=>a.rank-b.rank)
+  if(sort==='name')results.sort((a,b)=>a.name.localeCompare(b.name))
+  if(sort==='long')results.sort((a,b)=>(forMode(b,mode)?.duration||0)-(forMode(a,mode)?.duration||0))
+  const active=rows.find(r=>r.key===selected)
+  const listItems=openFrom.current.length?openFrom.current:results
+  const pos=listItems.findIndex(r=>r.key===selected)
+  const categoryName=categories.find(c=>c.key===cat)?.name
+  const h1=list?'待选清单':categoryName||({bench:'同题实测',link:'站外观看'}[mode]||'视频样片库')
+  const setHash=(key='')=>history.replaceState(null,'',location.pathname+(key?'#'+key:''))
+  const open=r=>{openFrom.current=results.slice();setSelected(r.key);setHash('project-'+r.number)}
+  const step=dir=>{const r=listItems[pos+dir];if(r){setSelected(r.key);setHash('project-'+r.number)}}
+  const close=()=>{setSelected('');openFrom.current=[];setHash(mode!=='all'?mode:cat)}
+  const reset=(saved=false)=>{setList(saved);setCat('');setMode('all');setText('');setUnseen(false);setSide(false);setStats(false);setSort('mix');setHash('');window.scrollTo(0,0)}
+  const setCategory=k=>{setCat(k);setSide(false);setHash(mode!=='all'?mode:k)}
+  const changeMode=k=>{setMode(k);setHash(k!=='all'?k:cat)}
+  useEffect(()=>{setLimit(24);window.scrollTo(0,0)},[text,mode,cat,sort,list,unseen])
+  useEffect(()=>{
+    const listen=e=>{
+      if(e.key==='Escape'){if(active)close();else if(stats)setStats(false);else if(side)setSide(false);else if(text)setText('');return}
+      if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||stats||side)return
+      if(!active&&e.key==='/'){e.preventDefault();input.current.focus()}
+      if(!active||e.target.tagName==='VIDEO'||document.fullscreenElement)return
+      if(e.key==='ArrowLeft')step(-1)
+      if(e.key==='ArrowRight')step(1)
+      if(e.key.toLowerCase()==='s'&&!e.ctrlKey&&!e.metaKey)toggle(active)
+    }
+    const scroll=()=>setTop(scrollY>650)
+    window.addEventListener('keydown',listen);window.addEventListener('scroll',scroll)
+    return ()=>{window.removeEventListener('keydown',listen);window.removeEventListener('scroll',scroll)}
+  })
+  useEffect(()=>{
+    function pop(){const k=readHash(),r=rows.find(x=>'project-'+x.number===k)
+      if(r&&r.clips.length){openFrom.current=[];setList(false);setText('');setUnseen(false);setCat('');setMode(inlineClip(r)?'all':'link');setSelected(r.key);return}
+      setSelected('');setList(false);setText('');setCat(categories.find(x=>x.key===k)?.key||'');setMode(Object.keys(filterLabels).includes(k)?k:'all')
+    }
+    window.addEventListener('hashchange',pop);return()=>window.removeEventListener('hashchange',pop)
+  },[])
+  useEffect(()=>{
+    document.body.style.overflow=selected||stats||side?'hidden':''
+    if(selected)mark(selected)
+  },[selected,stats,side])
+  useEffect(()=>{
+    const io=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)setLimit(prev=>Math.min(prev+24,results.length))},{rootMargin:'450px'})
+    if(next.current)io.observe(next.current)
+    return()=>io.disconnect()
+  },[limit,results.length])
+  const listLink=(k,label,Icon,count)=><button key={k} onClick={()=>setCategory(k)} className={'navitem '+(cat===k?'active':'')} aria-pressed={cat===k}><Icon size={18}/><span>{label}</span><i>{count}</i></button>
+  return <>
+    <header>
+      <button className="hamburger" aria-label="选择分类" onClick={()=>setSide(true)}><Menu size={23}/></button>
+      <button className="brand" onClick={()=>reset()} aria-label="南天映选首页"><img src="./appicon.svg" width="33" alt=""/><strong>南天映选</strong></button>
+      <label className="search"><Search size={18}/><input ref={input} value={text} onChange={e=>setText(e.target.value)} placeholder="搜索技能、作者或风格" aria-label="搜索技能"/>{text?<button aria-label="清空搜索" onClick={()=>setText('')}><X size={16}/></button>:<kbd>/</kbd>}</label>
+      <div className="headtools">
+        <button className={'saveList '+(list?'accent':'')} onClick={()=>reset(!list)}><Bookmark size={17} fill={list?'currentColor':'none'}/><span>待选清单</span><b>{picks.length}</b></button>
+        <a className="projectHub" href="https://github.com/nantian721/nantian-video-skills" rel="noreferrer" target="_blank">GitHub <ArrowUpRight size={14}/></a>
+        <button className="about" onClick={()=>setStats(true)} aria-label="收录说明" title="收录说明"><Info size={20}/></button>
+      </div>
+    </header>
+    {side&&<button className="scrim" aria-label="关闭分类" onClick={()=>setSide(false)} />}
+    <aside className={side?'side mobile':'side'}>
+      <div className="mobileTop">视频分类<button onClick={()=>setSide(false)} aria-label="收起分类"><X/></button></div>
+      {list&&<button className="return" onClick={()=>reset()}>← 返回样片库</button>}
+      {listLink('','全部分类',LayoutGrid,matching.length)}
+      <div className="caption">视频分类</div>
+      {categories.map((c,i)=>listLink(c.key,c.name,icons[i],matching.filter(r=>r.kind===c.key).length))}
+      <div className="asideBottom">
+        <button className="footLink" onClick={()=>{setSide(false);setStats(true)}}><span className="dot"></span>已核对 {rows.length} 个项目<ArrowUpRight size={15}/></button>
+      </div>
+    </aside>
+    <main>
+      <div className="titleLine">
+        <h1>{h1}{list&&categoryName?' · '+categoryName:''}<span>{results.length}</span></h1>
+        <div className="tools">
+          {list&&<button disabled={!picks.length} className="mainButton" onClick={()=>exportFile(picks,rows)}><ArrowDownToLine size={17}/>导出清单</button>}
+          {!list&&<button className={'eye '+(unseen?'chosen':'')} onClick={()=>setUnseen(!unseen)} aria-pressed={unseen}>{unseen?<Check size={16}/>:<Eye size={17}/>}隐藏已看</button>}
+          <label className="order"><ArrowDownWideNarrow size={17}/><select aria-label="排序" value={sort} onChange={e=>setSort(e.target.value)}><option value="mix">{list?'最近加入':'默认排序'}</option><option value="star">星标最多</option><option value="long">时长优先</option><option value="name">名称排序</option></select><ChevronDown size={13}/></label>
+        </div>
+      </div>
+      {!list?<div className="filters">
+        {Object.entries(filterLabels).map(([k,label])=><button key={k} className={k===mode?'on':''} onClick={()=>changeMode(k)} aria-pressed={k===mode}>{label}</button>)}
+      </div>:<p className="hint">清单保存在当前浏览器中，可导出带有项目地址和样片链接的 Markdown 文件。</p>}
+      {mode==='video'&&<p className="hint">来自项目说明、仓库和作者网站，含成片、效果片段与操作演示。播放时连接原站。</p>}
+      {mode==='bench'&&<p className="hint">同一组文案、15 秒应用宣传片。以下播放的是 Agent Skills Hub 的实测版本。</p>}
+      {mode==='link'&&<p className="hint">这些项目的案例需在原平台观看，网络或登录状态可能影响播放。</p>}
+      {cat&&<button className="clearCat" onClick={()=>setCategory('')}>{categoryName}<X size={14}/></button>}
+      {!results.length&&<div className="empty"><Bookmark size={36}/><h2>{list&&!picks.length?'还没有加入清单的项目':'没有符合条件的项目'}</h2><p>{list&&!picks.length?'点击样片右上角的书签，留下你喜欢的效果。':'试试其他关键词、分类或媒体类型。'}</p><button className="mainButton" onClick={()=>reset()}>查看全部样片</button></div>}
+      <div className="grid">
+        {results.slice(0,limit).filter(inlineClip).map(r=><Card key={r.key} item={r} media={forMode(r,mode)} marked={picks.includes(r.key)} watched={played.includes(r.key)} toggle={toggle} open={open} blocked={!!active||stats||side}/>)}
+      </div>
+      <RemoteList items={results.slice(0,limit).filter(r=>!inlineClip(r))} {...{open,picks,toggle}}/>
+      {limit<results.length?<button className="load" ref={next} onClick={()=>setLimit(limit+24)}>加载更多</button>:results.length>0&&<p className="end">已显示全部 {results.length} 个项目</p>}
+    </main>
+    {active&&<Viewer key={active.key} item={active} {...{mode,step,close,pos,toggle}} size={listItems.length} marked={picks.includes(active.key)}/>}
+    {stats&&<Summary data={data} close={()=>setStats(false)}/>}
+    {top&&!active&&<button className="toTop" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} aria-label="回到顶部"><ArrowUp size={18}/></button>}
+    {message&&<div className="toast" role="status"><Check size={16}/>{message}</div>}
+  </>
+}
+fetch('./library.json').then(r=>r.json()).then(d=>root.render(<App data={init(d)}/>)).catch(()=>root.render(<p style={{padding:24}}>暂时无法读取样片目录。请刷新页面，或通过项目里的启动脚本打开样片库。</p>))
