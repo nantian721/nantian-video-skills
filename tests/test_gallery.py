@@ -5,7 +5,8 @@ import threading
 import unittest
 from http.client import HTTPConnection
 from urllib.parse import urlsplit
-from scripts import gallery as g
+from scripts import gallery as g, prompt_reader
+from unittest.mock import patch
 
 
 class CatalogTests(unittest.TestCase):
@@ -58,15 +59,45 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             g.motion_selector(tag="code&model=claude")
 
+    def test_native_cases(self):
+        cases = g.motion_selector(tag="all", model="all")["cases"]
+        self.assertEqual(len(cases), 246)
+        self.assertEqual(len({c["slug"] for c in cases}), 246)
+        self.assertEqual(len({c["brief"] for c in cases}), 246)
+        self.assertEqual(len({c["video"] for c in cases if "video" in c}), 126)
+        self.assertEqual(sum(bool(c.get("shared")) for c in cases), 144)
+        self.assertEqual(len(g.motion_selector(play="outside")["cases"]), 120)
+        self.assertEqual(len(g.motion_selector(play="inline", category="promo")["cases"]), 51)
+        self.assertEqual(len(g.motion_selector()["cases"]), 111)
+        self.assertEqual(len(g.motion_selector(tag="product-ui", model="claude", play="inline")["cases"]), 54)
+        self.assertEqual(len(prompt_reader.PAGES), 241)
+        self.assertNotIn("<iframe", (g.ROOT.parent / "src/motion.jsx").read_text("utf-8"))
+        kinds = {c["key"] for c in g.catalog()["categories"]}
+        for c in cases:
+            self.assertIn(c["kind"], kinds)
+            self.assertNotIn("prompt", c)
+            self.assertEqual("/prompt/" + c["slug"] in prompt_reader.PAGES, "prompt" in c["types"])
+            if "video" in c:
+                self.assertEqual(c["video"], "https://media.skillry.dev/opus-5-5/" + c["archive"] + "/original.mp4")
+                self.assertEqual(urlsplit(c["poster"]).hostname, "media.skillry.dev")
+                self.assertEqual(urlsplit(c["post"]).hostname, "x.com")
+
+    def test_single_prompt(self):
+        parser = prompt_reader.PromptText()
+        parser.feed('<div>irrelevant</div><div id="entry-prompt">&lt;title&gt; A &amp; B<br>二</div>skip')
+        self.assertEqual(parser.result(), "<title> A & B\n二")
+        with self.assertRaises(ValueError):
+            prompt_reader.PromptText().result()
+
     def test_local_service(self):
         server = g.ThreadingHTTPServer((g.HOST, 0), g.GalleryHandler)
         server.files, server.buffers = g.prepare(g.catalog())
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
-        def read(path, headers=None):
+        def read(path, headers=None, method="GET"):
             conn = HTTPConnection(*server.server_address, timeout=3)
             try:
-                conn.request("GET", path, headers=headers or {})
+                conn.request(method, path, headers=headers or {})
                 response = conn.getresponse()
                 return response.status, response.read()
             finally:
@@ -82,6 +113,16 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(read("/", {"Range": "bytes=0-3"}), (206, b"<!do"))
             self.assertEqual(read("/", {"Range": "bytes=2-1"})[0], 416)
             self.assertTrue(g.running(server.server_port, server.buffers["/health"]))
+            path = "/prompt/twoclipping-5cba86"
+            headers = {"Origin": f"http://127.0.0.1:{server.server_port}", "X-Yingxuan-Reader": "1"}
+            with patch.object(prompt_reader, "read_one", return_value="one prompt") as one:
+                self.assertEqual(read(path)[0], 404)
+                self.assertEqual(read(path, {}, "POST")[0], 403)
+                self.assertEqual(read(path, dict(headers, Origin="https://invalid.test"), "POST")[0], 403)
+                self.assertEqual(read("/prompt/other", headers, "POST")[0], 404)
+                one.assert_not_called()
+                self.assertEqual(read(path, headers, "POST"), (200, b"one prompt"))
+                one.assert_called_once_with("https://prompt-motion.com/twoclipping-5cba86")
         finally:
             server.shutdown()
             server.server_close()

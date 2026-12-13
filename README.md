@@ -17,14 +17,15 @@
 
 ## 在映选中浏览 Prompt Motion
 
-在顶部点 [Prompt Motion](https://nantian721.github.io/nantian-video-skills/#prompt-motion)，默认打开「产品界面 × Claude」。切换 11 个主题，按模型、提示词或 Skill 筛选。在原站视图里点开案例，可以看视频、展开提示词并使用原站的 Copy。
+首页把 404 个项目和 [126 条可直接播放的案例](https://nantian721.github.io/nantian-video-skills/#prompt-motion?play=inline) 放在同一套视频分类里。点封面看原片、复制提示词，点书签进入同一份待选清单。点击「技能项目」可以单看原来的项目。
 
-- [界面状态变形](https://nantian721.github.io/nantian-video-skills/#prompt-motion/twoclipping-5cba86) 展示如何用一段提示词控制多个 UI 状态。
-- [关联技能](https://nantian721.github.io/nantian-video-skills/#prompt-motion/lexnlin-f9b3bd8) 包含 6 个逐一核对过技能文件的入口。你可以在同一页看案例，并打开对应的 SKILL.md。在样片库首页搜索 `html-demo` 或 `product-film` 也能找到它们。
-- **收藏筛选** 保存映选上方的条件。在嵌入页里切换作品不会改变外层收藏对象。要单独收藏某条作品，把案例卡片拖进顶部输入框或粘贴案例链接，打开后点收藏。自行添加的案例可起一个容易记住的名称，和原来的技能一起导出。
-- 原站提供实时页面。原站访问受限或嵌入不可用时，可点「原站」在新窗口查看。记录只保存在本机浏览器。
+- [产品 UI × Claude](https://nantian721.github.io/nantian-video-skills/#prompt-motion?tag=product-ui&model=claude&play=inline) 有 54 条可直接播放的案例，可以先试试[一颗圆点的 UI 变形](https://nantian721.github.io/nantian-video-skills/#prompt-motion/twoclipping-5cba86)。
+- [全部 246 条案例](https://nantian721.github.io/nantian-video-skills/#prompt-motion) 可按播放方式、11 个主题、模型、提示词或 Skill 筛选。另有 120 条只提供单条原站观看入口，可以在映选查看提示词和收藏。
+- **复制提示词**　每条都有映选编写的中文参考，可作为改写起点。本地版可按需读取 241 条案例的作者原文，在线版有 144 条提供开源库收录的公开提示词。两份文字可能不同。5 条仅提供技能的案例没有作者原提示词。
+- [关联技能](https://nantian721.github.io/nantian-video-skills/#prompt-motion?type=skill) 包含 6 个核对过技能文件的入口，其中 1 条同时有作者提示词。
+- **收藏与导出**　可保存一条案例或一组筛选。把单条 Prompt Motion 链接粘贴到搜索框，可以定位已收录的案例。书签保存在当前浏览器，导出文件包含来源链接及中文参考。
 
-[原站](https://prompt-motion.com/)的影片、提示词和模板均由原站提供，未打包进 Skill。使用前请参看其[使用说明](https://prompt-motion.com/acceptable-use)和[条款](https://prompt-motion.com/terms)。这些独立入口不计入下方的 662 个项目。
+直接播放的案例按作者、发布日期、内容与画幅匹配 [公开作品索引](https://github.com/yihui-dev/awesome-opus5-5-videos) 和 [Skillry](https://skillry.dev/ai-videos/opus-5-5) 标注的作者原片。匹配可能有误，详情中保留出处供核对。影片和作者原文未打包进 Skill。使用前请查看 [Prompt Motion 使用说明](https://prompt-motion.com/acceptable-use)和[条款](https://prompt-motion.com/terms)。
 
 ## 安装为 Skill
 
@@ -57,12 +58,12 @@ python3 scripts/gallery.py --open
 | 筛选产品宣传视频 | `python3 scripts/gallery.py --open --type video --category promo` |
 | 打开某个案例 | `python3 scripts/gallery.py --open --project 77` |
 | 取同题实测的来源链接 | `python3 scripts/gallery.py --json --type bench` |
-| 查看原站产品界面案例 | `python3 scripts/gallery.py --open --type prompt-motion --tag product-ui --model claude` |
+| 查看可直接播放的产品界面案例 | `python3 scripts/gallery.py --open --type prompt-motion --tag product-ui --model claude --play inline` |
 | 列出已核对的关联技能 | `python3 scripts/gallery.py --json --type prompt-motion --kind skill` |
 | 直接打开单个案例 | `python3 scripts/gallery.py --open --type prompt-motion --entry twoclipping-5cba86` |
 | 查看全部筛选条件 | `python3 scripts/gallery.py --help` |
 
-索引、检索和缩略图可离线使用。悬停或播放会向样片原站请求媒体，网络、源链接、浏览器解码能力都可能影响结果。遇到无法播放的样片，可在详情查看项目主页和来源。若已有按索引中 `asset` 命名的样片缓存，用 `--media-dir` 指向该目录，脚本仅使用与索引中 SHA-256 匹配的文件。
+索引、检索和原项目缩略图可离线使用。新案例的封面、预览与外部提示词需要联网。悬停或播放会向样片原站请求媒体，网络、源链接、浏览器解码能力都可能影响结果。遇到无法播放的样片，可在详情查看项目主页和来源。若已有按索引中 `asset` 命名的样片缓存，用 `--media-dir` 指向该目录，脚本仅使用与索引中 SHA-256 匹配的文件。
 
 ## 收录了哪些项目
 
@@ -77,7 +78,7 @@ python3 scripts/gallery.py --open
 | 暂未核实到动态样片 | 243 |
 | **核对总数** | **662** |
 
-首页展示 404 个有内嵌预览的项目，去重后有 337 条视频和 142 张动图。「动图」和「同题实测」筛选会包含同时提供项目视频的条目。另有 15 个项目放在「站外观看」，未收录的项目可在右上角「收录说明」查询。目录中也有工具、框架和多技能仓库，样片只反映原作者或测试者展示的效果。
+原目录中有 404 个提供内嵌预览的项目，去重后有 337 条视频和 142 张动图。「动图」和「同题实测」筛选会包含同时提供项目视频的条目。另有 15 个项目放在「站外观看」，未收录的项目可在右上角「收录说明」查询。目录中也有工具、框架和多技能仓库，样片只反映原作者或测试者展示的效果。
 
 ## 来源与维护
 

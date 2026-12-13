@@ -1,52 +1,10 @@
 .finder{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
 .finder .search{width:min(435px,100%);min-width:0;flex:1;margin:0}
 .sourceTab{display:flex;gap:7px;padding:9px 12px;color:#d8dbde;background:#1c1e20;border:1px solid #333638;white-space:nowrap;border-radius:9px;font-size:13px;font-weight:500}
-.sourceTab svg,.pmControls .saved,.pmOptions a,.savedRef>a,.savedRef>button:last-child{color:var(--acid)}
-.sourceTab:hover,.pmOptions button:hover,.savedRef button:hover,.pmControls button:hover,.pmControls a:hover{color:var(--acid)}
+.sourceTab svg,.savedRef>a,.savedRef>button:last-child,.savedRef button:hover{color:var(--acid)}
 .sourceTab:hover{background:#262d21;border-color:#49513a}
-.motionSearch button{font-size:13px;white-space:nowrap;color:var(--acid)}
-.pmStage{height:100dvh;display:flex;flex-direction:column;padding-top:calc(var(--bar) + 18px);padding-bottom:12px;min-height:570px;gap:14px}
-.pmStage.pmWide{position:fixed;inset:0;background:var(--base);padding:12px;margin:0;z-index:25;max-width:none;overflow:auto;min-height:0}
-.pmHead,.pmTabs,.pmControls,.pmOptions,.pmControls a,.pmOptions a,.pmFoot,.savedRef,.savedRef>a{display:flex;align-items:center}
-.pmHead,.savedRef{justify-content:space-between;gap:12px}
-.pmTabs{gap:24px}
-.pmTabs button{display:flex;font-size:18px;line-height:1.4;color:#9c9fa5;font-weight:500;padding:5px 0}
-.pmTabs button[aria-pressed=true]{color:var(--acid);font-weight:650}
-.pmTabs b{font:500 12px 'Segoe UI',sans-serif;border-radius:6px;padding:3px 7px;background:#242628}
-.pmControls{gap:20px;font-size:13px;white-space:nowrap;color:#c3c5c9}
-.pmControls a,.pmOptions a,.savedRef>a{gap:5px}
-.pinRef{gap:6px}
-.pmControls .saved{color:var(--acid)}
-.pmOptions{gap:10px;flex-wrap:wrap;min-height:33px;color:#d6d8dd}
-.pmSelect{position:relative;font-size:13px;display:inline-flex}
-.pmSelect select{appearance:none;background:#202225;border-radius:7px;line-height:18px;padding:8px 30px 8px 13px;color:#e4e6e6;width:100%}
-.pmSelect svg{position:absolute;pointer-events:none;right:10px;top:calc(50% - 7px);color:#9fa4aa}
-.pmOptions button,.pmOptions a,.pmBio{font-size:13px;line-height:1.5}
-.pmOptions button{color:#bdbfc5}
-.pmOptions .tryOne{margin-left:8px}
-.pmOptions strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.pmBio{color:#a7aab1;margin-left:6px;min-width:160px;flex:1}
-.pmCase{border-radius:9px;justify-content:flex-start;gap:12px;text-align:left;padding:12px 10px;color:#d0d3d9;font-weight:500;font-size:14px}
-.pmCase small{margin-top:4px;display:block;font-size:11.5px;color:#989da3;line-height:16px;word-break:break-word}
-.pmCase span{font:500 11px/1.2 monospace;color:#83898e}
-.pmCase.active{color:var(--acid);background:#283123}
-.pmCase.active span{color:var(--acid)}
-.pmCase:hover{background:#242829}
-.pmViewport{position:relative;flex:1;min-height:300px;overflow:hidden;isolation:isolate;border-radius:14px;background:#151719;box-shadow:0 0 0 1px #2c2f31}
-.pmViewport iframe{display:block;width:100%;height:100%;position:absolute;inset:0;border:0;background:transparent;color-scheme:light;z-index:1}
-.pmWait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;background:#161819;color:#c7cbd0;z-index:0}
-.pmWait.slow{position:absolute;inset:auto 12px 12px auto;border:1px solid #414448;background:#17191bf5;gap:12px;font-size:12px;padding:10px 14px;border-radius:7px;z-index:2}
-.pmWait.slow button{display:inline-flex}
-.pmWait>a,.pmWait>button{color:var(--acid)}
-@media(prefers-reduced-motion:no-preference){.pmWait>svg{animation:pmSpin 1.3s linear infinite}}
-@keyframes pmSpin{to{transform:rotate(360deg)}}
-.pmFoot{color:#969ca3;font-size:12px;gap:10px;line-height:1.4}
-.pmFoot span{color:#c5c8cd;white-space:nowrap}
-.pmFoot span:before{content:'';display:inline-block;border-radius:50%;background:var(--acid);width:6px;height:6px;margin-right:6px;vertical-align:2px}
-.refName{width:min(280px,100%);background:#212427;padding:8px 10px;font-size:13px;border-radius:7px;color:#fff}
-.refName::placeholder{color:#a2a6b0}
+.savedRef,.savedRef>a{display:flex;align-items:center;gap:9px}
 .refSection{font-size:13px;color:#a9adb3;margin-bottom:12px}
-@media(max-width:670px){.refName{width:min(210px,65%)}}
 .savedMotion{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px;margin-bottom:22px}
 .savedRef{padding:15px;background:#181a1c;border:1px solid #292c2e;border-radius:11px}
 .savedRef>a{font-size:12px;white-space:nowrap}
@@ -55,39 +13,69 @@
 .refTitle small,.refTitle strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}
 .refTitle small{color:#a5a9b0;font-size:12px;margin-top:6px}
 .refTitle>svg{color:#a2a6aa;width:19px}
-@media(max-width:1020px){
-  .pmNav .caption{display:block}
-  .pmStage{padding-top:calc(var(--bar) + 13px)}
-  .finder{gap:10px}
-}
-@media(max-width:770px){
-  .pmHead,.pmOptions{gap:9px}
-  .pmControls{gap:12px}
-  .pmBio{display:none}
-  .pmStage{gap:11px}
-  .pmTabs button{font-size:16px}
-  .pmTabs{gap:15px}
-}
+
+.pmLogo{color:#e3ffac;font-weight:600;letter-spacing:.15px;background:#111510dc}
+.pmModel{white-space:nowrap;color:#aab0b6;font-size:12px}
+.pmFilters{display:flex;flex-wrap:wrap;gap:9px;margin:-7px 0 22px;align-items:center}
+.pmFilters label{position:relative}
+.pmFilters label svg{position:absolute;right:9px;top:11px;pointer-events:none;color:var(--mid)}
+.pmFilters select,.pmFilters button{border:1px solid #303335;border-radius:8px;height:36px;background:#191b1d;font-size:13px}
+.pmFilters select{appearance:none;padding:0 28px 0 11px;width:100%}
+.pmFilters option{background:#1d1f21}
+.pmFilters button{padding:0 11px;color:#cbd0d6;white-space:nowrap}
+.pmFilters .pmSave{margin-left:auto}
+.pmFilters .pmClear{background:none;border-color:transparent}
+.pmFilters button:hover,.pmFilters button[aria-pressed=true]{color:var(--acid);border-color:#47513b;background:#22291c}
+.pmDetails a{display:inline-flex;align-items:center;gap:4px;color:var(--acid);font-size:13px}
+.pmDetails .metaTop{gap:5px;flex-wrap:wrap}
+.pmDetails .metaTop a{font-size:12px;color:#bbbfc3}
+.pmTags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pmTags span{font-size:11px;padding:3px 7px;color:#c4c8cf;border-radius:5px;background:#26282d}
+.pmCopy{width:100%;height:39px;font-size:14px;border:1px solid #404347;border-radius:8px;background:#25272b;margin:6px 0 0}
+.pmCopy:hover{color:var(--acid);border-color:#6c794d}
+.pmCopyArea{position:fixed;left:-5000px;top:0}
+.pmDetails .pmStatus{color:var(--acid);font-size:13px;margin:8px 0}
+.pmSkill,.pmSource{margin-top:16px;font-size:14px;overflow-wrap:anywhere}
+.pmSkill p,.pmSource small{display:block;font-size:12px;color:#aeb2b8;line-height:1.65;margin:6px 0}
+.pmTabs{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:15px;margin:15px 0 8px}
+.pmTabs button{font-size:13px;color:#a9acb2}
+.pmTabs button[aria-pressed=true]{color:#f4f5f6;font-weight:600}
+.pmText{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;color:#bec3c9;margin:0;line-height:1.75;font-size:14px}
+@media(max-width:1020px){.finder{gap:10px}}
 @media(max-width:670px){
   .finder{grid-column:1/-1;grid-row:2;width:100%;height:38px;gap:9px}
   .finder .search{width:auto;height:100%;padding:0 9px;gap:6px;min-width:0}
   .finder input{font-size:13px}
   .sourceTab{font-size:12.5px;padding:0 9px;height:100%;gap:5px}
-  .pmControls{font-size:12px;gap:10px}
-  .pmControls .pinRef{gap:3px}
-  .pmTabs{gap:10px}
-  .pmTabs button{font-size:14px;gap:4px;white-space:nowrap}
-  .pmTabs b{font-size:11px;padding:2px 4px}
-  .pmSelect select{padding:7px 22px 7px 9px;font-size:12px}
-  .pmSelect svg{right:6px;width:12px}
-  .pmOptions:not(.focusCase){display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-  .pmOptions .tryOne{display:none}
-  .pmFoot span{display:none}
-  .pmFoot{font-size:11px}
-  .pmStage{padding:calc(var(--bar) + 9px) 12px 8px;gap:10px}
-  .pmViewport{border-radius:10px}
-  .pmStage.pmWide{padding:8px}
-  .pmStage.pmWide .pmOptions,.pmStage.pmWide .pmFoot{display:none}
-  .pmStage.pmWide .pmViewport{min-height:120px}
+  .pmFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
+  .pmFilters select{font-size:12px;padding:0 17px 0 7px}
+  .pmFilters label svg{right:4px}
+  .pmFilters button{font-size:12px;padding:0 3px;gap:4px}
+  .pmFilters .pmSave{margin:0}
 }
-@media(max-width:365px){.pmTabs b,.pmControls a svg,.pinRef svg,.sourceTab svg{display:none}.pmTabs{gap:8px}.pmHead{gap:6px}.pmControls{gap:8px}.pmStage{padding-left:8px;padding-right:8px}.pmFoot{font-size:10px}}
+@media(max-width:365px){.sourceTab svg,.pmSave svg{display:none}.pmFilters button{font-size:11px}}
+
+.outsideHead{font-size:20px;font-weight:600;margin:12px 0 17px}
+.outsideHead span{font-size:14px;color:var(--mid);font-weight:400}
+.pmSource>a{margin:0 16px 5px 0}
+.pmSource small a{font-size:inherit}
+.pmRemote .openSource{display:flex;align-items:center;justify-content:center;gap:5px;min-width:114px;height:64px;border-radius:7px;overflow:hidden;position:relative;background:#232729;color:#d0d5d9;font-size:12px}
+.pmRemote .openSource img{object-fit:cover;position:absolute;width:100%;height:100%;inset:0}
+.openSource img+span{position:absolute;bottom:3px;left:3px;font-size:11px;background:#121315ca;padding:3px 5px;border-radius:4px;color:white}
+.pmRemote .remotePrompt{font-size:13px;flex-shrink:0;color:var(--acid)}
+.pmRemote .jump{min-width:0}
+.links a.remoteImage{background:transparent;padding:0;display:block;max-width:100%;margin:12px 0}
+.links a.remoteImage img{display:block;width:100%;max-height:32dvh;object-fit:contain}
+@media(max-width:670px){.remote.pmRemote{display:grid;grid-template-columns:84px minmax(0,1fr) 36px;gap:5px 10px}
+  .pmRemote .openSource{min-width:0;grid-area:1/1/3/2;flex-direction:column}
+  .pmRemote .jump{grid-area:1/2/2/3}
+  .pmRemote .jump small{white-space:normal}
+  .pmRemote .remotePrompt{grid-area:2/2/3/3;justify-self:start;font-size:12px}
+  .pmRemote .book{grid-area:1/3/3/4}
+}
+.filters button{flex:none}
+.pmRemote .jump{flex:1}
+@media(max-width:670px){
+  .pmFilters .pmClear{grid-column:1/-1;justify-self:end;border:0;padding:0 4px;height:21px}
+  .pmFilters .pmSave{width:100%}
+}

@@ -50,7 +50,7 @@ main{margin-left:var(--nav);padding:calc(var(--bar) + 29px) var(--gutter) 50px;m
 .titleLine,.nameRow,.metaTop,.remote,.excluded{display:flex;justify-content:space-between;gap:12px}
 .titleLine h1{display:flex;align-items:baseline;gap:12px;letter-spacing:-.6px;font-size:28px;font-weight:700;line-height:1.4}
 .titleLine h1 span{font:500 17px "Segoe UI",sans-serif;letter-spacing:0;color:var(--dim)}
-.titleLine h1 span:after{content:" 个项目";font-size:13px}
+.titleLine h1 span:after{content:" 项";font-size:13px}
 .tools{display:flex;gap:22px;color:#b2b6bb;font-size:13px}
 .order{position:relative;display:flex;align-items:center;gap:7px}
 .order select{appearance:none;padding:8px 20px 8px 23px;background:none;cursor:pointer;line-height:18px}

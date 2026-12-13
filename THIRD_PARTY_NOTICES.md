@@ -4,7 +4,35 @@
 
 ## Prompt Motion
 
-[Prompt Motion](https://prompt-motion.com/) 在独立的第三方页面中提供作品与提示词。选择该入口后浏览器会连接原站，相关使用受其[条款](https://prompt-motion.com/terms)及[使用说明](https://prompt-motion.com/acceptable-use)约束。作品权利由各自创作者或其他权利人保留。[导航配置](docs/prompt-motion.json)提供主题入口、选定案例链接和核对过的 GitHub 技能路径。本项目与原站各自独立。
+[案例索引](docs/prompt-motion.json)中的中文标题、分类、创意建议由映选整理。每条案例保留作者名及 [Prompt Motion](https://prompt-motion.com/) 的作品入口。本地版点击复制原提示词时只请求选中的公开作品页，原文不写入项目。相关使用受其[条款](https://prompt-motion.com/terms)及[使用说明](https://prompt-motion.com/acceptable-use)约束。请尊重创作者权利，作品和提示词的再利用应向权利人确认。
+
+按作者、日期、主题与画幅对照 [Awesome Opus 5.5 Videos](https://github.com/yihui-dev/awesome-opus5-5-videos/tree/92aee2f586ac0715cb3cbcb6384834f98a33383d) 的公开索引后，部分条目有作者原帖、开源提示词或 [Skillry 发布页](https://skillry.dev/ai-videos/opus-5-5) 链接。浏览器按需载入相应的封面、预览和作者原片。仓库不包含这些外部影片、封面、模板或作者提示词原文。各站独立运营，索引代码或数据许可不代表第三方视频授权。
+
+### Awesome Opus 5.5 Videos
+
+~~~text
+MIT License
+
+Copyright (c) 2026 yihui-dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~
 
 ## 样片与预览
 
